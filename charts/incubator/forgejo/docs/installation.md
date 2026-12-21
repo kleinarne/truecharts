@@ -7,7 +7,7 @@ title: Installation
 - Replace `dependencies.postgresql.depconfig.password`; its default is the visible placeholder `PLACEHOLDERPASSWORD`.
 - The default PostgreSQL `operator` mode requires the CloudNativePG operator. Set `dependencies.postgresql.mode` to `standalone` to deploy PostgreSQL without that operator.
 - Configure a primary ingress or route. Without one, Forgejo uses `127.0.0.1` in its public URL and SSH clone URLs.
-- Git over SSH uses the separate `ssh` Service on port `2222`. Expose that Service through your cluster's Service or load-balancer configuration.
+- Git over SSH uses the separate `ssh` Service on port `22`. Expose that Service through your cluster's Service or load-balancer configuration.
 
 ## First sign-in
 

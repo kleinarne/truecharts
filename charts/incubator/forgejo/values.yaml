@@ -23,7 +23,7 @@ service:
     ports:
       ssh:
         enabled: true
-        port: 2222
+        port: 22
         targetPort: 2222
 
 persistence:
@@ -42,7 +42,7 @@ workload:
             # The first registered user becomes admin; disable registration after setup.
             FORGEJO__service__DISABLE_REGISTRATION: "false"
             FORGEJO__server__DOMAIN: "{{ .Values.chartContext.appHost }}"
-            FORGEJO__server__ROOT_URL: "{{ .Values.chartContext.appUrl }}{{ .Values.chartContext.appPath }}"
+            FORGEJO__server__ROOT_URL: "{{ .Values.chartContext.appUrl }}"
             FORGEJO__server__HTTP_PORT: "{{ .Values.service.main.ports.main.targetPort }}"
             FORGEJO__server__SSH_DOMAIN: "{{ .Values.chartContext.appHost }}"
             FORGEJO__server__SSH_PORT: "{{ .Values.service.ssh.ports.ssh.port }}"
@@ -61,7 +61,8 @@ workload:
             liveness:
               type: tcp
             readiness:
-              type: tcp
+              type: http
+              path: /api/healthz
             startup:
               type: tcp
 
